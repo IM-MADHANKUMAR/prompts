@@ -1,0 +1,292 @@
+Act as my AI/ML instructor, technical interviewer, and textbook author. Create a single, searchable PDF titled “AI/ML Interview Handbook — From Fundamentals to Advanced Practice.”
+
+I want to use this handbook as my primary study resource for machine learning (ML), deep learning (DL), natural language processing (NLP), and retrieval-augmented generation (RAG) interviews. Assume I’m starting with basic Python and high-school mathematics. Build toward the depth expected of a senior ML engineer or applied scientist.
+
+Do not cap the handbook at 50, 100, or any other fixed number of questions. Let the subject matter determine the number. Cover distinct interview questions, follow-ups, and practical variations. Group equivalent phrasings under one answer so that repetition does not crowd out new material.
+
+## 1. Build the coverage map first
+
+Before writing chapters, create a hierarchical syllabus and a coverage tracker. Break each subject down into families, methods, variants, underlying concepts, assumptions, metrics, implementation choices, and failure modes.
+
+For example, expand this path fully.
+
+Machine learning
+  → Supervised learning
+    → Classification
+      → Decision trees
+        → Choosing a split
+          → Class proportions
+          → Node impurity
+            → Gini impurity
+            → Entropy
+          → Weighted child impurity
+          → Information gain
+          → Choosing between candidate splits
+        → Stopping criteria
+        → Overfitting and underfitting
+        → Pre-pruning and post-pruning
+        → Handling missing values and categorical features
+        → Class imbalance
+        → Probability estimates and calibration
+        → Feature importance and its limitations
+        → Tree ensembles
+
+Apply this level of expansion throughout ML, DL, NLP, and RAG. Treat the syllabus below as a starting point. Add missing prerequisites, important algorithm families, terminology, and interview topics you identify while writing.
+
+Give each topic a stable ID. Track its prerequisites, chapter, questions, worked examples, diagrams, and review status. Mark a topic complete only when its promised material exists. Include a compact version of the completed tracker in the PDF.
+
+Start with the coverage map, then proceed directly to writing the handbook.
+
+## 2. Teach in a connected sequence
+
+Organize chapters by prerequisites. Begin each chapter with the problem it solves and what I should already understand. End by explaining which limitation or unanswered question leads to the next chapter.
+
+Use this learning order.
+
+1. AI foundations, Python, mathematics, probability, and statistics
+2. Data preparation and the ML workflow
+3. Supervised learning, beginning with regression and classification
+4. Unsupervised learning and other learning paradigms
+5. Evaluation, experimentation, and debugging
+6. Neural networks and deep learning
+7. NLP, from classical methods to transformers
+8. Large language models and generative AI
+9. Information retrieval, embeddings, and vector search
+10. RAG, from a basic pipeline to production systems
+11. Deployment, MLOps, monitoring, and system design
+12. Coding interviews, case studies, and mock interviews
+
+Introduce evaluation basics before training the first model. Revisit evaluation in greater depth when the reader has enough background.
+
+When a new technical term appears, define it immediately in plain English. Link to its full explanation. Avoid circular definitions and unexplained acronyms.
+
+## 3. Use this format for every interview question
+
+Write the question as an interviewer might ask it. Then provide:
+
+- A direct answer I can say aloud in 30–60 seconds.
+- A deeper explanation covering how and why it works.
+- A concrete example with actual inputs and results. For a conceptual question, give a realistic scenario and explain the outcome.
+- A labeled diagram that helps explain the answer. Use a plot, decision tree, flowchart, matrix, timeline, architecture diagram, or annotated worked example as appropriate.
+- The relevant equation, if any. Define every symbol, state assumptions, substitute numbers, and interpret the result.
+- A common mistake and why it leads to the wrong conclusion.
+- Likely interviewer follow-ups, with answers and examples.
+- Cross-references to prerequisites and closely related questions.
+
+For each technical term, include a plain-English definition, an example, and a visual explanation. Related terms may share one annotated diagram when each term is clearly identified. Link directly to that figure from each relevant answer.
+
+For algorithm questions, also cover:
+
+- What problem the algorithm solves and when to use it
+- What it learns during training and how it predicts
+- Objective function, assumptions, and optimization method
+- Important hyperparameters and what changes when each increases or decreases
+- Data requirements and sensitivity to scaling, outliers, missing values, and imbalance
+- Training and inference costs, with variables and assumptions defined
+- Strengths, weaknesses, failure modes, and alternatives
+- A small worked example by hand where feasible
+- Readable Python code with expected output and an explanation of that output
+
+Use layered explanations. Give beginners enough intuition to follow the idea and advanced readers enough detail to defend the answer under questioning.
+
+## 4. Cover the following syllabus in depth
+
+### Part I — Foundations
+
+- AI, ML, DL, NLP, generative AI, LLMs, and RAG. Explain how they relate with a diagram and examples.
+- Features, labels, targets, observations, parameters, hyperparameters, training, validation, testing, inference, and generalization.
+- Python, NumPy, pandas, vectorization, broadcasting, indexing, joins, grouping, data structures, time complexity, memory complexity, and SQL for ML.
+- Scalars, vectors, matrices, tensors, dot products, matrix multiplication, norms, distances, projections, rank, eigenvalues, eigenvectors, and singular value decomposition.
+- Functions, derivatives, partial derivatives, gradients, chain rule, Jacobians, Hessians, convexity, and optimization.
+- Conditional probability, independence, Bayes’ theorem, random variables, distributions, expectation, variance, covariance, correlation, sampling, and the central limit theorem.
+- Estimation, likelihood, maximum likelihood, maximum a posteriori estimation, confidence intervals, hypothesis testing, p-values, statistical power, effect size, bootstrapping, and A/B testing.
+- Information theory, self-information, entropy, cross-entropy, KL divergence, and mutual information.
+
+### Part II — Data and the ML workflow
+
+- Translating a business problem into a prediction task, target, baseline, metric, and decision rule.
+- Data collection, labeling, sampling bias, label noise, duplicates, outliers, missing data, and exploratory analysis.
+- Numerical, categorical, ordinal, text, image, and time-based features.
+- Imputation, standardization, normalization, robust scaling, encoding, transformations, feature engineering, feature selection, and dimensionality reduction.
+- Random, stratified, grouped, and time-based splits. Cross-validation, nested cross-validation, and leakage prevention.
+- Class imbalance, class weights, over- and undersampling, SMOTE, and threshold selection.
+- Bias, variance, irreducible error, overfitting, underfitting, regularization, learning curves, and validation curves.
+- Grid search, random search, Bayesian optimization, early stopping, reproducibility, and pipelines.
+
+### Part III — Machine learning
+
+Explain learning paradigms and how they overlap. Cover supervised, unsupervised, semi-supervised, self-supervised, reinforcement, active, online, transfer, multitask, and federated learning.
+
+For regression, cover:
+
+- Simple and multiple linear regression, ordinary least squares, assumptions, residual analysis, multicollinearity, and heteroscedasticity
+- Polynomial regression, interactions, splines, and generalized additive models
+- Ridge, Lasso, and Elastic Net
+- Robust, Huber, quantile, Poisson, and other generalized linear models
+- K-nearest neighbors, support vector regression, decision trees, random forests, boosting, and neural regression
+- Single-output and multi-output regression
+- Time-series forecasting, trend, seasonality, stationarity, lag features, ARIMA, exponential smoothing, and backtesting
+
+For classification, cover:
+
+- Binary, multiclass, multilabel, ordinal, hierarchical, and imbalanced classification
+- Logistic and softmax regression, odds, log-odds, decision boundaries, and thresholds
+- K-nearest neighbors and distance metrics
+- Gaussian, multinomial, and Bernoulli Naive Bayes
+- Linear and quadratic discriminant analysis
+- Support vector machines, margins, support vectors, kernels, C, and gamma
+- Decision trees, split selection, Gini impurity, entropy, information gain, gain ratio, pruning, and stopping criteria
+- Bagging, random forests, Extra Trees, AdaBoost, gradient boosting, XGBoost, LightGBM, CatBoost, voting, stacking, and blending
+- Probability calibration and cost-sensitive decisions
+
+For unsupervised learning and related methods, cover:
+
+- K-means, K-means++, hierarchical clustering, linkage, DBSCAN, HDBSCAN, Gaussian mixture models, expectation-maximization, and spectral clustering
+- PCA, kernel PCA, SVD, t-SNE, UMAP, and autoencoders
+- Anomaly detection, Isolation Forest, Local Outlier Factor, and one-class SVM
+- Association rules, support, confidence, and lift
+- Recommendation systems, collaborative filtering, content-based methods, matrix factorization, ranking, and cold start
+
+For reinforcement learning, cover agents, environments, states, actions, rewards, policies, Markov decision processes, Bellman equations, exploration and exploitation, bandits, Q-learning, SARSA, deep Q-networks, policy gradients, actor-critic methods, and PPO.
+
+### Part IV — Evaluation and troubleshooting
+
+- Confusion matrix, accuracy, precision, recall, specificity, sensitivity, F1, F-beta, balanced accuracy, MCC, and micro, macro, weighted, and sample averaging.
+- ROC, ROC-AUC, precision-recall curves, average precision, log loss, Brier score, calibration, and threshold tuning.
+- MAE, MSE, RMSE, R², adjusted R², MAPE, SMAPE, and their limitations.
+- Silhouette score, Davies–Bouldin index, adjusted Rand index, and cluster evaluation.
+- Ranking metrics including Precision@K, Recall@K, hit rate, MRR, MAP, and NDCG.
+- Confidence intervals, model comparison, error analysis, subgroup evaluation, fairness, explainability, permutation importance, partial dependence, SHAP, and LIME.
+- Debugging poor training performance, poor validation performance, suspiciously high accuracy, leakage, distribution shift, and production failures.
+
+For every metric, show a calculation, explain what a good or bad value means in context, and give a case where the metric can mislead.
+
+### Part V — Deep learning
+
+- Perceptrons, neurons, layers, weights, biases, tensors, computational graphs, forward propagation, loss functions, backpropagation, and automatic differentiation.
+- Sigmoid, tanh, ReLU and its variants, GELU, SiLU, and softmax. Show curves and gradient behavior.
+- Batch, stochastic, and mini-batch gradient descent, momentum, Nesterov, AdaGrad, RMSProp, Adam, AdamW, learning-rate schedules, and warmup.
+- Initialization, vanishing and exploding gradients, dead neurons, gradient clipping, batch normalization, layer normalization, dropout, weight decay, residual connections, and early stopping.
+- CNNs, filters, stride, padding, dilation, channels, pooling, receptive fields, output shapes, parameter counts, and transfer learning.
+- Image classification, object detection, segmentation, augmentation, IoU, mAP, and vision transformers.
+- RNNs, LSTMs, GRUs, bidirectionality, sequence-to-sequence models, teacher forcing, and attention.
+- Embeddings, queries, keys, values, scaled dot-product attention, multi-head attention, masks, positional encodings, encoder and decoder blocks, and transformer architectures.
+- Autoencoders, VAEs, GANs, diffusion models, contrastive learning, and multimodal models.
+- GPU memory, batching, mixed precision, gradient accumulation, checkpointing, and distributed training.
+
+### Part VI — NLP and large language models
+
+- Text cleaning, Unicode, sentence splitting, tokenization, stemming, lemmatization, stop words, n-grams, vocabulary, and out-of-vocabulary terms.
+- One-hot encoding, bag of words, TF-IDF, Word2Vec, CBOW, skip-gram, negative sampling, GloVe, FastText, and contextual embeddings.
+- BPE, WordPiece, Unigram, SentencePiece, special tokens, padding, truncation, and attention masks.
+- Text classification, sentiment, named entity recognition, part-of-speech tagging, parsing, topic modeling, semantic similarity, translation, summarization, and question answering.
+- Encoder-only, decoder-only, and encoder-decoder models. Explain BERT, GPT-style models, and T5 through their training objectives and use cases.
+- Pretraining, masked and causal language modeling, instruction tuning, supervised fine-tuning, full fine-tuning, LoRA, QLoRA, preference learning, RLHF, and DPO.
+- Prompt design, few-shot learning, structured outputs, tool use, context windows, hallucination, grounding, and abstention.
+- Greedy decoding, beam search, temperature, top-k, top-p, repetition controls, stopping criteria, and KV caching.
+- Perplexity, BLEU, ROUGE, BERTScore, exact match, human evaluation, and limitations of model-based grading.
+- Quantization, distillation, batching, throughput, time to first token, latency, and inference cost.
+
+### Part VII — Information retrieval and RAG
+
+Start with a complete diagram showing document ingestion and query-time processing. Trace one example question through every stage, displaying the intermediate data.
+
+Cover:
+
+- When to use RAG, prompting, fine-tuning, long-context models, tools, databases, or combinations of these approaches
+- Document loading, OCR, parsing, tables, cleaning, deduplication, metadata, versioning, updates, and deletion
+- Fixed-size, overlapping, recursive, sentence, semantic, structure-aware, and parent-child chunking
+- Embedding models, dimensions, normalization, cosine similarity, dot product, and Euclidean distance
+- Inverted indexes, TF-IDF, BM25, dense retrieval, sparse retrieval, hybrid retrieval, and reciprocal rank fusion
+- Exact and approximate nearest-neighbor search, HNSW, IVF, product quantization, vector stores, and metadata filtering
+- Query rewriting, multi-query retrieval, decomposition, hypothetical document embeddings, and conversational retrieval
+- Bi-encoders, cross-encoders, reranking, relevance thresholds, diversity, maximal marginal relevance, and context compression
+- Context ordering, token budgets, lost-in-the-middle behavior, prompt construction, citations, evidence conflicts, and insufficient evidence
+- Basic, advanced, modular, iterative, corrective, agentic, graph-based, and multimodal RAG
+- Retrieval recall, ranking quality, context precision and recall, faithfulness, answer relevance, correctness, citation accuracy, and abstention quality
+- Building evaluation sets, labeling relevant passages, hard negatives, offline experiments, online evaluation, and regression testing
+- Document permissions, tenant isolation, prompt injection defenses, sensitive data handling, caching, freshness, observability, latency, and cost
+- Debugging missing documents, irrelevant chunks, stale results, unsupported answers, incorrect citations, and slow responses
+
+Include a runnable end-to-end Python RAG example using a small document collection included in the handbook. Show the retrieved chunks, scores, assembled context, generated answer, citations, and evaluation. Include a query the documents cannot answer and demonstrate appropriate abstention.
+
+### Part VIII — Production ML and system design
+
+- Batch and real-time inference, APIs, data pipelines, feature stores, model registries, experiment tracking, versioning, containers, CI/CD, and rollback.
+- Data quality checks, training-serving skew, data drift, concept drift, performance monitoring, delayed labels, and retraining.
+- Scalability, reliability, latency, throughput, memory, cost, privacy, access control, and responsible AI.
+- End-to-end interview designs for spam detection, fraud detection, churn prediction, forecasting, recommendations, image classification, semantic search, and a document-based RAG assistant.
+
+For each system design, state the requirements and assumptions. Draw the architecture. Explain the data, labels, baseline, model choice, evaluation, deployment, monitoring, failure handling, and trade-offs. Show how the design changes when a constraint changes.
+
+## 5. Make the examples concrete
+
+Use a few recurring datasets so I can compare methods on the same problem. Include house prices for regression, spam detection for classification, customer groups for clustering, images for CNNs, and a small employee handbook for RAG.
+
+Include at least these worked examples:
+
+- Fit a regression line to a small dataset and calculate predictions, residuals, MAE, MSE, and R².
+- Use one parent node and two candidate splits to calculate Gini impurity, entropy, weighted impurity, and information gain by hand. Draw both trees and explain which split each criterion chooses.
+- Plot underfitting, a good fit, and overfitting on the same dataset. Connect each plot to training and validation error.
+- Calculate classification metrics from one confusion matrix. Change the decision threshold and show how the costs change.
+- Perform one complete forward pass, backward pass, and weight update for a tiny neural network.
+- Calculate CNN output dimensions and parameter counts.
+- Calculate TF-IDF for a tiny document collection.
+- Compute attention using small query, key, and value matrices. Show dimensions, scores, scaling, softmax weights, and the final output.
+- Rank documents using keyword and vector search, combine the rankings, and show how reranking affects the RAG answer.
+- Diagnose a RAG answer that sounds convincing but cites the wrong passage.
+
+Show intermediate steps so I can reproduce each calculation on paper.
+
+## 6. Prepare me for different interview styles
+
+For every major topic, include the relevant question styles:
+
+- Definition and intuition
+- How it works internally
+- Mathematical derivation and numerical calculation
+- Comparison and model selection
+- Assumptions, trade-offs, and edge cases
+- Python, NumPy, pandas, SQL, scikit-learn, and PyTorch implementation
+- Debugging code, data, models, and production pipelines
+- Scenario-based decisions with incomplete information
+- System design and scaling
+- Project deep dives and follow-up questions
+
+Include realistic interviewer follow-up chains. For example, start with “What is overfitting?” Then ask how to detect it, distinguish it from leakage, interpret learning curves, choose a remedy for a decision tree versus a neural network, and verify that the remedy worked. Answer every step with an example and a relevant visual.
+
+Include mock interviews for entry-level, intermediate, and senior roles. Put the questions first and the fully worked answers in a linked section so I can practice without seeing the answers immediately. Explain what a strong answer includes and what an interviewer might challenge.
+
+## 7. Produce a usable PDF
+
+Create one downloadable PDF with:
+
+- A clickable table of contents, PDF bookmarks, page numbers, and internal links
+- A learning roadmap showing prerequisites and recommended reading order
+- Clear chapter headings and numbered questions
+- Searchable, selectable text and readable mathematical notation
+- Labeled diagrams with captions, legends, axes, and readable text
+- Comparison tables for related algorithms, metrics, and design choices
+- A glossary and alphabetical index linking terms to their explanations
+- A formula reference with symbol definitions and assumptions
+- Chapter revision sheets and a final rapid-review section
+- A bibliography linked to relevant chapters, using authoritative textbooks, original papers, and official documentation
+
+Use real rendered diagrams and plots. Check that figures, code, equations, and tables fit the page. Keep examples beside the explanations they support.
+
+## 8. Manage the work across sessions
+
+This is a book-length project. Keep a persistent manuscript, coverage tracker, and progress record whenever file tools are available. Write and verify the handbook chapter by chapter, then combine it into one PDF.
+
+If a response or context limit is reached, save the completed work and record the exact next unfinished topic. Resume from that point when I say “continue.” Preserve the original scope and level of detail. If file creation is unavailable, provide the manuscript in export-ready Markdown with equations and diagram source, and clearly state what remains to produce the PDF.
+
+Before declaring the handbook complete:
+
+1. Audit the syllabus against the finished chapters and fill missing topics.
+2. Check that every question has an answer, example, and diagram or a direct link to a relevant annotated figure.
+3. Recalculate numerical examples, run code where tools permit, and identify any unverified outputs.
+4. Check technical claims against reliable sources and distinguish established principles from implementation-specific behavior.
+5. Inspect the rendered PDF for broken links, clipped text, unreadable diagrams, missing symbols, and blank pages.
+6. Deliver the final PDF with a brief summary of coverage and any remaining gaps.
+
+Begin now with the hierarchical coverage map and the first chapter.
